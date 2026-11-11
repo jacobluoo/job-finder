@@ -31,9 +31,9 @@ RECIPIENT_EMAIL=
 SITE_URL=            # optional, defaults to http://localhost:5000 (used in email links)
 ```
 
-`GMAIL_APP_PASSWORD` must be a Gmail App Password (16-char). `RECIPIENT_EMAIL` defaults to `jacob.rj.luo@gmail.com`. Adzuna keys are set (without them that source logs an error and returns nothing); JobSpy needs no key.
+Copy `.env.example` to `.env`. Every key is optional: without Adzuna keys that source is skipped; without Gmail credentials (`email_sender.is_configured()`) the email step is skipped and jobs only appear on the site. `GMAIL_APP_PASSWORD` must be a Gmail App Password (16-char). `RECIPIENT_EMAIL` defaults to `GMAIL_ADDRESS`. JobSpy needs no key.
 
-`pip install -r requirements.txt` (`python-jobspy` is pinned). On this machine use **Python 3.12** — it's first on PATH, so `python` / `pythonw` (and the `.bat` files) resolve to it; the 3.14 install has no `jobspy`.
+`pip install -r requirements.txt` (`python-jobspy` is pinned). Use **Python 3.10–3.12** (the pinned `python-jobspy` doesn't install on 3.14); the `.bat` files call whatever `python` / `pythonw` is first on PATH.
 
 ## Architecture
 
@@ -115,7 +115,7 @@ All keyword matching is on the **title only**, **whole words/phrases, case-insen
 1. title has a `STUDENT_KEYWORDS` term (intern, co-op, PEY, student, new grad, junior/jr, trainee, EIT, French `stage`/`stagiaire`…), **and**
 2. title has a `CORE_KEYWORDS` term (mechanical, robotics, embedded, firmware, hardware, electrical, aerospace, manufacturing, CAD/PLC/FPGA tools…) — always in scope even next to "software" — **or** a `DISCIPLINE_KEYWORDS` term (engineer/engineering, automation, quality, validation, R&D, lean, test…) with **no** `OFF_SCOPE_KEYWORDS` term (software, data, cloud, IT, civil, environmental, water, finance, business…), **and**
 3. title has no `EXCLUDE_KEYWORDS` term (senior/lead/manager…, PhD, robotic process automation, test automation, EHS / health & safety), **and**
-4. location (`location` + `area`) matches `ontario`, `on`, `greater toronto area` or `remote`.
+4. location (`location` + `area`) matches a `LOCATION_KEYWORDS` term (`ontario`, `on`, `greater toronto area`, `remote`).
 
 When changing filters, re-check real listings rather than guessing — titles that slipped through before included Interac/AmEx business internships, RPA (software) roles, and civil/water co-ops; titles that were wrongly dropped included `Intern, Engineering - …` (comma) and trainee/EIT roles. Add cases to `test_filters.py`.
 

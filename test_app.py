@@ -45,6 +45,7 @@ class _Empty:
 sent: list[list[dict]] = []
 run.AdzunaSource = _Empty
 run.JobSpySource = _Stub
+email_sender.is_configured = lambda: True
 email_sender.send_digest = lambda jobs: sent.append(jobs)
 client = site.app.test_client()
 

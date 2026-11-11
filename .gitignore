@@ -8,3 +8,5 @@ __pycache__/
 .claude/
 Diagram.mmd
 specs/
+application_answers.md
+application_logs/

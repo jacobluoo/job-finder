@@ -126,6 +126,11 @@ def posted_day(job: dict) -> str:
     return "" if dt.year == datetime.min.year else dt.date().isoformat()
 
 
+def is_configured() -> bool:
+    """Email is optional: without Gmail credentials the digest is skipped."""
+    return bool(config.GMAIL_ADDRESS and config.GMAIL_APP_PASSWORD and config.RECIPIENT_EMAIL)
+
+
 def send_digest(jobs: list[dict]) -> None:
     jobs = sorted(jobs, key=posted_key, reverse=True)  # newest first
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")

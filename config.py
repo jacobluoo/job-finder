@@ -10,7 +10,9 @@ ADZUNA_APP_ID: str = os.getenv("ADZUNA_APP_ID", "")
 ADZUNA_APP_KEY: str = os.getenv("ADZUNA_APP_KEY", "")
 GMAIL_ADDRESS: str = os.getenv("GMAIL_ADDRESS", "")
 GMAIL_APP_PASSWORD: str = os.getenv("GMAIL_APP_PASSWORD", "")
-RECIPIENT_EMAIL: str = os.getenv("RECIPIENT_EMAIL", "jacob.rj.luo@gmail.com")
+# Optional: digest goes to RECIPIENT_EMAIL (defaults to GMAIL_ADDRESS). With no
+# Gmail credentials the email step is skipped and jobs only appear on the site.
+RECIPIENT_EMAIL: str = os.getenv("RECIPIENT_EMAIL", "") or GMAIL_ADDRESS
 
 DB_PATH: str = str(BASE_DIR / "data" / "jobs.db")
 LOG_PATH: str = str(BASE_DIR / "logs" / "run.log")
@@ -71,6 +73,11 @@ SEARCH_QUERIES: list[dict] = [
     {"what": "engineering intern", "where": "Toronto"},
     {"what": "engineering co-op", "where": "Toronto"},
 ]
+
+# A job is kept only if its location (or Adzuna's area hierarchy) contains one of
+# these as a whole word, e.g. "Toronto, ON, Canada". Change for another region
+# (and update the "where" values in SEARCH_QUERIES to match).
+LOCATION_KEYWORDS: list[str] = ["ontario", "on", "greater toronto area", "remote"]
 
 JOBSPY_SITES: list[str] = ["indeed", "linkedin"]
 JOBSPY_RESULTS_WANTED: int = 25

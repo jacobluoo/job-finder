@@ -16,7 +16,7 @@ class AdzunaSource(BaseSource):
 
     def fetch(self) -> list[dict]:
         if not config.ADZUNA_APP_ID or not config.ADZUNA_APP_KEY:
-            logger.error("Adzuna credentials missing — set ADZUNA_APP_ID/ADZUNA_APP_KEY in .env")
+            logger.info("Adzuna not configured (ADZUNA_APP_ID / ADZUNA_APP_KEY in .env) — skipping")
             return []
         seen_ids: set[str] = set()
         results: list[dict] = []

@@ -39,13 +39,13 @@ def _keyword_match(job: dict) -> bool:
 
 # "Toronto, ON, Canada" / "Waterdown, Ontario, Canada"; Adzuna puts the
 # province in area[].
-_ONTARIO = _pattern(["ontario", "on", "greater toronto area", "remote"])
+_LOCATION = _pattern(config.LOCATION_KEYWORDS)
 
 
 def _location_match(job: dict) -> bool:
     location = (job.get("location") or "").lower()
     area = " ".join(job.get("area") or []).lower()
-    return _has(_ONTARIO, f"{location} {area}")
+    return _has(_LOCATION, f"{location} {area}")
 
 
 def _exclude_match(job: dict) -> bool:

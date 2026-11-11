@@ -87,6 +87,9 @@ def main(force: bool = False) -> int:
 
         if not new_jobs:
             logger.info("No new listings found — skipping email")
+        elif not email_sender.is_configured():
+            logger.info("Email not configured (GMAIL_ADDRESS / GMAIL_APP_PASSWORD) — "
+                        "%d new listings are on the website only", len(new_jobs))
         else:
             try:
                 email_sender.send_digest(new_jobs)

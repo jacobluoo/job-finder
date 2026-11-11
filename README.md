@@ -13,22 +13,23 @@ Only new listings trigger an email. A run is skipped if the last successful one 
 
 ## Setup
 
-**1. Install dependencies**
+Needs **Python 3.10–3.12** (the pinned `python-jobspy` doesn't install on 3.14). The website and pipeline work on any OS; the `scheduler/*.bat` helpers are Windows-only.
+
+**1. Get the code and install dependencies**
 ```bash
+git clone https://github.com/jacobluoo/job-finder.git
+cd job-finder
 pip install -r requirements.txt
 ```
 
-**2. Create a `.env` file at the project root**
-```
-ADZUNA_APP_ID=your_app_id
-ADZUNA_APP_KEY=your_app_key
-GMAIL_ADDRESS=you@gmail.com
-GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
-RECIPIENT_EMAIL=you@gmail.com
-SITE_URL=http://localhost:5000   # optional; where email links point
-```
+**2. (Optional) Add keys** — copy `.env.example` to `.env` and fill in what you want:
+- **Nothing at all:** still works — Indeed + LinkedIn are scraped and new jobs show up on the site; Adzuna and the email are skipped.
+- **Adzuna** (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`): free keys from [developer.adzuna.com](https://developer.adzuna.com); adds a third source.
+- **Email digest** (`GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`, optional `RECIPIENT_EMAIL`): `GMAIL_APP_PASSWORD` must be a [Gmail App Password](https://support.google.com/accounts/answer/185833) (16 chars), not your account password. The digest goes to `RECIPIENT_EMAIL`, or to `GMAIL_ADDRESS` if that's blank.
 
-`GMAIL_APP_PASSWORD` must be a [Gmail App Password](https://support.google.com/accounts/answer/185833) (16 chars), not your account password. Get Adzuna credentials at [developer.adzuna.com](https://developer.adzuna.com).
+**3. Make it search for *your* jobs** — out of the box it looks for hardware/mechanical engineering co-ops and internships in Ontario (searches centred on Toronto). To change the field or region, edit `config.py` — see [Customizing searches](#customizing-searches).
+
+**4. Start it** — `python app.py`, open http://localhost:5000, and click **Refresh now** for the first run (takes ~6 minutes).
 
 ## Running
 
@@ -63,9 +64,9 @@ python test_filters.py && python test_app.py
 
 ```
 run.py                  # Pipeline entry point
-config.py               # All constants and search queries — edit this to change what gets searched
+config.py               # All constants, search queries, keywords and locations — edit this to change what gets searched
 db.py                   # SQLite: jobs + status tracking, status timeline, run history
-filters.py              # Job-title + Ontario location filtering
+filters.py              # Job-title + location filtering
 email_sender.py         # Builds and sends HTML digest via Gmail
 app.py                  # Flask website: job list, tracking, refresh, hourly run check
 templates/              # base.html, index.html (list), job.html (detail + timeline)
@@ -78,6 +79,7 @@ scheduler/
   run_daily.bat         # Runs the pipeline once (CLI fallback)
   SETUP.md              # Start-at-logon instructions
 data/                   # SQLite DB lives here (gitignored)
+.env.example            # Template for .env (all keys optional)
 logs/                   # Log files (gitignored)
 CLAUDE.md               # Notes for Claude Code sessions working on this repo
 ```
@@ -90,4 +92,4 @@ CLAUDE.md               # Notes for Claude Code sessions working on this repo
 
 ## Customizing searches
 
-Edit `SEARCH_QUERIES` and the keyword lists (`STUDENT_KEYWORDS`, `CORE_KEYWORDS`, `DISCIPLINE_KEYWORDS`, `OFF_SCOPE_KEYWORDS`, `EXCLUDE_KEYWORDS`) in `config.py` — the comment above them explains how they combine. `JOBSPY_SITES` controls which sites JobSpy scrapes (drop `"linkedin"` if it rate-limits you). No code changes needed elsewhere.
+Edit `SEARCH_QUERIES` and the keyword lists (`STUDENT_KEYWORDS`, `CORE_KEYWORDS`, `DISCIPLINE_KEYWORDS`, `OFF_SCOPE_KEYWORDS`, `EXCLUDE_KEYWORDS`) in `config.py` — the comment above them explains how they combine. `LOCATION_KEYWORDS` sets which locations are kept (Ontario + remote by default); if you're elsewhere, change it and the `where` values in `SEARCH_QUERIES` together. `JOBSPY_SITES` controls which sites JobSpy scrapes (drop `"linkedin"` if it rate-limits you). No code changes needed elsewhere.
