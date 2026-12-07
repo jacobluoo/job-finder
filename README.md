@@ -31,6 +31,8 @@ pip install -r requirements.txt
 
 **4. Start it** — `python app.py`, open http://localhost:5000, and click **Refresh now** for the first run (takes ~6 minutes).
 
+**5. (Optional) Apply with Claude Code** — `starter/` has two Claude Code skills: one that applies to the new jobs for you in Chrome from your saved answers, and one that picks or tailors a resume for each job. Run `python starter/setup_claude.py` and follow [starter/README.md](starter/README.md).
+
 ## Running
 
 **Website (the normal way):**
@@ -82,6 +84,7 @@ data/                   # SQLite DB lives here (gitignored)
 .env.example            # Template for .env (all keys optional)
 logs/                   # Log files (gitignored)
 CLAUDE.md               # Notes for Claude Code sessions working on this repo
+starter/                # Optional Claude Code skills (apply-to-jobs, tailor-resume) + answer/resume templates
 ```
 
 ## Adding a new job source

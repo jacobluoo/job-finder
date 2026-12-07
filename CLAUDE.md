@@ -53,7 +53,34 @@ scheduler/
   start_site.bat        # Starts the site in the background — meant for Windows logon (see SETUP.md)
   run_daily.bat         # One pipeline run (CLI fallback); uses %~dp0 so it works from any cwd
 data/jobs.db            # SQLite store (gitignored, auto-created)
+starter/                # Shareable, generic copies of the Claude skills + templates; setup_claude.py copies them into place
 ```
+
+### Personal job-hunt files (gitignored, not in the repo)
+`starter/` holds generic versions of these (no personal details) for other people; `python starter/setup_claude.py` copies them into `.claude/skills/`, `application_answers.md` and `resumes/` without overwriting. The owner's own `.claude/skills/` are personalized and differ from `starter/`; when improving a skill in a way that isn't personal (e.g. a new portal trick, a script fix), offer to mirror it into `starter/` too, keeping names and personal details out.
+
+The job hunt itself lives in this folder too. These are gitignored, so they won't show up in git, but they exist locally. **Look here first** before searching elsewhere on the machine:
+```
+application_answers.md  # Saved answers to application questions + resume paths; reuse, ask only for new questions
+application_logs/       # One log per application day (YYYY-MM-DD.md); descriptions/ holds saved posting text
+resumes/
+  variants/<field>/     # Ready resumes: "<Name> - Resume (<Field>).pdf/.docx", plus <field>.json source
+  base/ tailored/ transcript/
+cold_email/
+  README.md             # How contacts were found (Apollo) and the REC/INT/ENG tags
+  <company>.md          # One file of contacts per company applied to
+  YYYY-MM-DD_applications/
+    top_contacts.md     # Contacts whose emails were revealed
+    drafts.md           # Ready-to-send cold emails: To / Attach / Subject / body, plus "check" notes
+  sent/
+    README.md           # Follow-up rules + what to do when someone replies
+    tracker.md          # One row per sent email: sent date, follow-up 1/2 dates, status
+    coffee_chat_guide.md  # Researched question bank, etiquette, thank-you template
+    YYYY-MM-DD_company_first-last.md  # Email as sent, recipient background, company research, chat prep, follow-up drafts
+.claude/skills/         # apply-to-jobs (applying via Claude in Chrome), tailor-resume (pick/build a resume)
+specs/                  # Implementation plans
+```
+Cold emails are sent from the user's university Outlook on the web (Claude in Chrome), attaching the resume named in the draft, with signature from the top of `drafts.md`, and usually with **Schedule send** rather than sending immediately. Always show the user the final email and get a yes before scheduling or sending. Once an email is scheduled/sent, add it to `cold_email/sent/` (contact file + `tracker.md` row). When the user says someone replied, follow `cold_email/sent/README.md`: update the tracker, draft the booking reply, and build the chat brief. When asked "any follow-ups due?", check `tracker.md` dates against today.
 
 ### Pipeline flow (`run.main(force=False)`)
 1. `db.init_db` — creates tables; adds missing `jobs` columns in place via `PRAGMA table_info` + `ALTER TABLE` (keeps existing rows)

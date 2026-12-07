@@ -1,0 +1,49 @@
+{
+  "id": "example",
+  "name": "Mechanical Design",
+  "label": "Mechanical",
+  "use_for": "Mechanical design, product design, CAD, prototyping, R&D. The default for generic 'engineering intern' postings.",
+  "title_keywords": ["mechanical", "design", "cad", "product", "prototype", "solidworks", "r&d"],
+  "emphasis": "CAD and design projects first; fabrication and testing next.",
+  "created": "YYYY-MM-DD",
+  "source": "resumes/base/Master_Experience.md",
+  "sections": [
+    {
+      "heading": "WORK EXPERIENCE",
+      "entries": [
+        {
+          "name": "Acme Robotics",
+          "name_note": "(Industrial Automation)",
+          "subheader": "Optional team or lab line",
+          "right": "Toronto, ON",
+          "role": "Engineering Intern",
+          "dates": "May 2025 – Aug 2025",
+          "bullets": [
+            "**Bold lead-in with the result** then the rest of the line in plain text",
+            "**Designed a sheet-metal bracket in SolidWorks** cutting part count from 4 to 1"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PROJECTS",
+      "entries": [
+        {
+          "name": "Example Project — Course or Club",
+          "right": "Winter 2026",
+          "bullets": [
+            "**Built and tested a prototype** of something, measuring something with a real number"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "SKILLS",
+      "lines": [
+        "**CAD & Design:** SolidWorks, AutoCAD, GD&T",
+        "**Fabrication:** 3D printing, laser cutting, hand tools",
+        "**Programming:** Python, MATLAB, Arduino"
+      ]
+    }
+  ]
+}
