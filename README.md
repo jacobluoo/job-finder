@@ -2,6 +2,43 @@
 
 A personal daily job digest pipeline. Pulls co-op/intern listings from job APIs, filters them by job title and location (Ontario), stores them in a local SQLite database, and shows them on a local website (Flask) where you track each job: viewed, applied (and where), interview, offer, rejected, ghosted. A daily email digest links back to the site. Runs on your own machine — nothing is deployed.
 
+## Quick start: let Claude set it up
+
+Install [Claude Code](https://claude.com/claude-code), open it in an empty folder, and say:
+
+> Set up https://github.com/jacobluoo/job-finder for me by following its README.
+
+Claude does everything else. The only things it will ask you for are:
+1. **Your resume** as a Word file (`.docx`)
+2. **Your master experience doc**: every job, project, club and skill you have, including what doesn't fit on one page (`.docx`, `.md` or `.txt`)
+
+It'll ask for the rest (email keys, application answers) later, when they're needed.
+
+## Setup instructions for Claude
+
+If you are Claude setting this project up for someone, follow these steps in order. Run every command yourself; don't hand the user anything to do except what's listed under "Ask the user". Report progress in one short line per step.
+
+**Ask the user (one message, at the start):** for their resume `.docx` and their master experience doc, as file paths or attachments. Nothing else. If they don't have a master doc, offer to write `Master_Experience.md` with them from their resume, LinkedIn or old resumes.
+
+1. **Get the code.** If you're not already inside a clone, `git clone https://github.com/jacobluoo/job-finder.git` and `cd job-finder`. Work from the project root from here on.
+2. **Python.** `python --version` must be 3.10–3.12 (the pinned `python-jobspy` doesn't install on 3.14). If it isn't, ask before installing 3.12 (Windows: `winget install Python.Python.3.12`) and make a venv with it in the project root (`py -3.12 -m venv .venv`, then use `.venv\Scripts\python` for every command below).
+3. **Install dependencies:** `pip install -r requirements.txt python-docx pypdf` (the last two are for the resume builder).
+4. **Keys:** copy `.env.example` to `.env` and leave it blank. Everything works without keys: Indeed + LinkedIn get scraped and jobs show on the site. Tell the user in one line that they can add Adzuna keys or a Gmail digest later (see step 2 of [Setup](#setup)) and you'll fill them in.
+5. **Check it works:** `python test_filters.py && python test_app.py` must print no errors.
+6. **Claude skills and templates:** `python starter/setup_claude.py`. This installs the apply-to-jobs and tailor-resume skills into `.claude/skills/`, plus `application_answers.md` and the `resumes/` folders. Read [starter/README.md](starter/README.md).
+7. **Resume files:** copy the resume `.docx` into `resumes/base/` named `<Their Name> - Resume.docx`, and the master doc into `resumes/base/Master_Experience.<ext>` (keep its extension). A transcript PDF, if they gave one, goes in `resumes/transcript/`.
+8. **Application answers:** fill in the `<fill in>` lines of `application_answers.md` that the resume answers (name, email, phone, city, school, program, graduation date, links). Leave the others as `<fill in>`; the apply-to-jobs skill asks for them the first time it runs. Never guess identity questions (gender, pronouns, ethnicity, disability).
+9. **Search scope:** by default it searches **hardware/mechanical engineering co-ops/internships in Ontario**. If the resume clearly points elsewhere (another field or province/state), say so and offer to adapt `SEARCH_QUERIES`, the keyword lists and `LOCATION_KEYWORDS` in `config.py` (see [Customizing searches](#customizing-searches)); add test cases to `test_filters.py` and re-run the tests.
+10. **Resume variants:** follow the **First-time setup** section of `.claude/skills/tailor-resume/SKILL.md` (calibrate `resumes/base/layout.json` with `build_resume.py --dump`, propose 3–5 variants from the master doc, build them, show them). PDF export needs Microsoft Word on Windows; without Word, build the `.docx` files and tell the user.
+11. **Start the site in the background and at logon (Windows):** run `scheduler\start_site.bat`, then create a shortcut to it in the Startup folder:
+    ```powershell
+    $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Startup'))\Job Finder.lnk")
+    $s.TargetPath = (Resolve-Path scheduler\start_site.bat).Path; $s.WorkingDirectory = (Get-Location).Path; $s.Save()
+    ```
+    The `.bat` files use `.venv\Scripts\pythonw.exe` if a `.venv` exists in the project, otherwise `pythonw` on PATH. On macOS/Linux, just run `python app.py`.
+12. **First run:** wait a few seconds, check http://localhost:5000 loads, then tell the user it's running its first search (about 6 minutes; the site starts one by itself at startup) and that they can open the site any time.
+13. **Finish** with a short summary: what's set up, the site URL, and what to say next: **"apply to today's jobs"** (applies in Chrome with the Claude in Chrome extension) or **"tailor my resume for <job>"**.
+
 ## How it works
 
 1. Fetches listings from Adzuna (official API) and Indeed Canada + LinkedIn (via [JobSpy](https://github.com/speedyapply/JobSpy), no key needed) across ~32 hardware-focused search queries (mechanical, robotics, embedded, aerospace, manufacturing, etc.). Each source fails independently.

@@ -21,7 +21,7 @@ Your personal files (answers, resumes, logs) stay on your machine: they're all g
    It copies the skills into `.claude/skills/` and creates `application_answers.md` and the `resumes/` folders. It never overwrites files you already have.
 2. Fill in every `<fill in>` in `application_answers.md` (personal details, availability, wage, EEO answers). Claude never guesses identity questions.
 3. Put your resume as a Word file in `resumes/base/` (e.g. `Your Name - Resume.docx`), and your transcript PDF in `resumes/transcript/` if you have one.
-4. Open Claude Code in the project and say **"set up my resumes"**. It will write your master experience list with you, calibrate `resumes/base/layout.json` to your resume's formatting, and build 3–5 resume variants for you to approve.
+4. Put your master experience doc (every job, project and skill you have) in `resumes/base/` as `Master_Experience.docx`, `.md` or `.txt`. Then open Claude Code in the project and say **"set up my resumes"**. If you don't have a master doc it will write one with you; then it will calibrate `resumes/base/layout.json` to your resume's formatting, and build 3–5 resume variants for you to approve.
 5. Then each day: **"apply to today's jobs"**.
 
 ## What goes where
